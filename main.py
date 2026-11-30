@@ -34,6 +34,7 @@ KRAFT_DARK = (178, 132, 86)
 BOX_DARK = (107, 74, 47)
 BOX_INNER = (84, 56, 35)
 TAPE = (185, 138, 90)
+CORRUG = (190, 143, 95)  # faint vertical rib on the cardboard front face
 BLANKET = (255, 183, 201)
 BLANKET_DARK = (244, 158, 182)
 BLANKET_LIGHT = (255, 205, 219)
@@ -192,6 +193,10 @@ def draw():
             (X(814), Y(640))], KRAFT_LIGHT)
     # front face
     c.rect(X(110), Y(700), X(914), Y(1000), KRAFT)
+    # cardboard corrugation: faint vertical ribs below the blanket rim.
+    # (Drawn before the tape so the tape strip stays clean on top.)
+    for cx in (190, 268, 346, 424, 580, 658, 736, 814):
+        c.rect(X(cx), Y(748), X(cx + 5), Y(994), CORRUG)
     # subtle side shading on the front face
     c.rect(X(110), Y(700), X(150), Y(1000), KRAFT_DARK)
     c.rect(X(874), Y(700), X(914), Y(1000), blend(KRAFT, WHITE, 0.25))
@@ -210,9 +215,15 @@ def draw():
     # blanket fold stripes
     for bx in (250, 512, 774):
         c.rect(X(bx - 8), Y(700), X(bx + 8), Y(726), BLANKET_LIGHT)
+    # stitched dashed hem along the blanket's lower edge
+    for sx in range(124, 905, 28):
+        c.circle(X(sx), Y(734), X(3), BLANKET_LIGHT)
 
     # ---- kitten ------------------------------------------------------------
-    # ears (behind head)
+    # ears (behind head) — a slightly larger dark-grey silhouette first,
+    # so each ear reads with a soft outline against the pink background
+    c.poly([(X(294), Y(368)), (X(315), Y(186)), (X(460), Y(304))], GREY_DARK)
+    c.poly([(X(730), Y(368)), (X(709), Y(186)), (X(564), Y(304))], GREY_DARK)
     c.poly([(X(300), Y(360)), (X(318), Y(196)), (X(452), Y(300))], GREY)
     c.poly([(X(724), Y(360)), (X(706), Y(196)), (X(572), Y(300))], GREY)
     # inner ears
@@ -251,6 +262,8 @@ def draw():
 
     # tiny pink nose + little mouth
     c.poly([(X(494), Y(548)), (X(530), Y(548)), (X(512), Y(572))], NOSE)
+    # glossy highlight dot on the nose
+    c.circle(X(505), Y(553), X(4), WHITE)
     c.arc(X(496), Y(576), X(16), 0.15 * math.pi, 0.85 * math.pi, X(6), GREY_DARK)
     c.arc(X(528), Y(576), X(16), 0.15 * math.pi, 0.85 * math.pi, X(6), GREY_DARK)
 
